@@ -18,6 +18,9 @@ jobs:
         run: cmake --build build --config Release
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Script tests
+        if: runner.os == 'Linux'
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
   vst3-windows:
     runs-on: windows-latest
